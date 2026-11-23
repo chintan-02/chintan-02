@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://chintan-patel-ai.netlify.app/">
+<a href="https://chintanpatel.dev/">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&pause=1200&color=0D9488&center=true&vCenter=true&width=900&lines=Applied+AI+Engineer;Full-Stack+AI+Systems;ML+%C2%B7+RAG+%C2%B7+Agents+%C2%B7+Cloud;Reviewable+%C2%B7+Evaluated+%C2%B7+Production-Minded" alt="Chintan Patel — Applied AI Engineer · Full-Stack AI Systems" />
 </a>
 
@@ -12,7 +12,7 @@ I build AI systems from **models and retrieval through APIs, product interfaces,
 
 📍 Edmonton, Alberta, Canada &nbsp;·&nbsp; 🎯 Open to Applied AI Engineer, Machine Learning Engineer, and Full-Stack AI Engineer opportunities across Canada
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-0D9488?style=for-the-badge&logo=google-chrome&logoColor=white)](https://chintan-patel-ai.netlify.app/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-0D9488?style=for-the-badge&logo=google-chrome&logoColor=white)](https://chintanpatel.dev/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/chintan-patel-ai/)
 [![Email](https://img.shields.io/badge/Email-Contact-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:patel.chintan380@gmail.com)
 
@@ -31,21 +31,21 @@ My focus is applied AI systems where outputs need to be **evaluated, evidence-ba
 
 ---
 
-## Engineering Evidence
+## Five End-to-End AI Projects
 
 | Project | Selected proof | Delivery state |
 |---|---|---|
-| **RegImpact AI** | Hybrid retrieval · pgvector · RBAC · human approval · async workers · OIDC · Bicep | **v0.5.0 verified Azure staging release** |
+| **RegImpact AI** | Hybrid retrieval · pgvector · RBAC · human approval · async workers · OIDC · Bicep | Verified local reviewer workflow · historical v0.5.0 Azure staging |
 | **TriageAI / SympDirect** | 273-feature LightGBM workflow · 70.37% Macro F1 · 0.68% unsafe ESI 3→5 · clinician review | Live educational demo · Cloud Run + PostgreSQL |
-| **PolicyGPT Enterprise** | 230 backend tests · 128 frontend tests · 16-case evaluation · evidence gating · citations | **v0.3.0 verified local release** |
-| **Product Finder AI Agent** | Google ADK · Gemini tool use · deterministic filtering · FastAPI · React | **Cloud Run backend + Netlify frontend** |
-| **ResumeIQ** | PDF/DOCX/TXT parsing · semantic JD matching · multi-signal review · human oversight | Previously Azure-hosted · demo currently offline |
+| **PolicyGPT Enterprise** | 230 backend tests · 128 frontend tests · 23/24 final holdout cases passed · evidence gating · citations | **v0.3.0 verified local release** |
+| **Product Finder AI Agent** | Google ADK · Gemini tool use · validated filters · 25/25 paced hosted turns | Public demo · Cloud Run + Netlify |
+| **ResumeIQ v2** | Exact resume citations · deterministic claim checks · 20/20 overstated drafts blocked on a synthetic holdout | Public demo · Vercel + Cloud Run |
 
 ---
 
 ## Featured Systems
 
-### 🏛️ RegImpact AI
+### RegImpact AI
 
 #### Regulatory Change Impact & Controls Assurance Platform · v0.5.0
 
@@ -64,10 +64,10 @@ An evidence-linked regulatory intelligence platform that versions source documen
 `Python` `FastAPI` `Next.js` `PostgreSQL` `pgvector` `Redis` `Dramatiq` `Docker` `Bicep` `Azure`
 
 [![Repository](https://img.shields.io/badge/Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/chintan-02/regimpact-ai)
-[![Case Study](https://img.shields.io/badge/Case_Study-0D9488?style=flat-square&logo=readme&logoColor=white)](https://chintan-patel-ai.netlify.app/case-studies/regimpact-ai)
+[![Case Study](https://img.shields.io/badge/Case_Study-0D9488?style=flat-square&logo=readme&logoColor=white)](https://chintanpatel.dev/case-studies/regimpact-ai)
 [![Release](https://img.shields.io/badge/Release-v0.5.0-0078D4?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/chintan-02/regimpact-ai/releases/tag/v0.5.0)
 
-> **Scope:** Verified Azure staging, not approved production. LangGraph and AKS/Kubernetes remain planned; the regulatory classifier is not yet trained and promoted.
+> **Scope:** Historical Azure staging verification and a locally verified reviewer workflow. Analysts review proposed control mappings.
 
 ---
 
@@ -94,9 +94,9 @@ A safety-aware clinical decision-support workflow connecting clinician notes and
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Open-0D9488?style=flat-square)](https://triageai-chintan-staging.netlify.app/)
 [![Repository](https://img.shields.io/badge/Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/chintan-02/triageai-esi-care-routing)
-[![Case Study](https://img.shields.io/badge/Case_Study-0D9488?style=flat-square&logo=readme&logoColor=white)](https://chintan-patel-ai.netlify.app/case-studies/triageai)
+[![Case Study](https://img.shields.io/badge/Case_Study-0D9488?style=flat-square&logo=readme&logoColor=white)](https://chintanpatel.dev/case-studies/triageai)
 
-> **Scope:** Educational portfolio decision support. It is not diagnostic, clinically validated, or a replacement for clinician judgment.
+> **Scope:** Educational portfolio decision support. The reported model metrics are offline results. The workflow requires clinician review.
 
 ---
 
@@ -111,15 +111,15 @@ A verified local RAG release designed around durable document identity, evidence
 - Evidence gating, answerability diagnostics, page-level citations, and citation-only fallback
 - FastAPI + Next.js + SQLAlchemy + Alembic
 - Structured logs, request IDs, liveness, and dependency readiness
-- **230 backend tests**, **128 frontend tests**, and a controlled **16-case evaluation**
+- Final local holdout with generation enabled: **23/24 passed, 4/4 correct refusals, zero request errors**. One case missed an exact keyword check.
 
 `Python` `FastAPI` `Next.js` `PostgreSQL` `SentenceTransformers` `ChromaDB` `Docker Compose`
 
 [![Repository](https://img.shields.io/badge/Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/chintan-02/policygpt-enterprise)
-[![Case Study](https://img.shields.io/badge/Case_Study-0D9488?style=flat-square&logo=readme&logoColor=white)](https://chintan-patel-ai.netlify.app/case-studies/policygpt-enterprise)
+[![Case Study](https://img.shields.io/badge/Case_Study-0D9488?style=flat-square&logo=readme&logoColor=white)](https://chintanpatel.dev/case-studies/policygpt-enterprise)
 [![Release](https://img.shields.io/badge/Release-v0.3.0-6D28D9?style=flat-square&logo=github&logoColor=white)](https://github.com/chintan-02/policygpt-enterprise/releases/tag/v0.3.0)
 
-> **Scope:** Verified local release. No claim of cloud production, commercial adoption, authentication/RBAC, or generated-answer accuracy from the provider-disabled evaluation.
+> **Scope:** Verified local Docker Compose release. The final holdout used a fictional handbook with generation enabled. Results apply to those 24 cases.
 
 ---
 
@@ -130,13 +130,13 @@ Alongside independent AI projects, I deliver client websites and business applic
 - **[Hina’s Collection](https://hinascollection.netlify.app/):** handmade-brand ecommerce storefront and owner operations studio; direct UPI with owner receipt verification.
 - **[Meet Sound & Events / DJ Meet](https://meet-sound-events.netlify.app/):** photography-led services website and reviewable event enquiry journey.
 
-These are client delivery examples, distinct from the founder AI projects above. Client source remains private.
+These are client delivery examples, separate from the independent AI portfolio projects. Client source remains private.
 
 [Business website](https://dreamviewtechnology.com/) · [Dreamview work](https://dreamviewtechnology.com/work/)
 
 ---
 
-## Additional Verified Projects
+## More End-to-End AI Projects
 
 ### 🔎 Product Finder AI Agent
 Grounded product-search agent using **Google ADK + Gemini** for intent interpretation while deterministic Python remains authoritative for category, price, product-name, and availability filtering.
@@ -145,69 +145,48 @@ Grounded product-search agent using **Google ADK + Gemini** for intent interpret
 - Backend deployed to **Google Cloud Run**
 - React frontend deployed to **Netlify**
 - Gemini API key stored in **Google Secret Manager**
+- Validated filters carry across turns. The paced hosted walkthrough passed **5/5 conversations and 25/25 turns**.
 
-[Live Demo](https://product-finder-adk-chintan.netlify.app/) · [Repository](https://github.com/chintan-02/product-finder-adk-agent)
+[Live Demo](https://product-finder-adk-chintan.netlify.app/) · [Repository](https://github.com/chintan-02/product-finder-adk-agent) · [Case Study](https://chintanpatel.dev/case-studies/product-finder-ai-agent/)
 
-### 📄 ResumeIQ
-Privacy-aware resume intelligence and human decision-support workflow for multi-format parsing, baseline classification, semantic JD matching, skill-gap analysis, writing review, and recruiter workflows.
+### ResumeIQ v2
 
-- PDF, DOCX, and TXT parsing
-- TF-IDF / scikit-learn foundations
-- Semantic job-description matching and normalized skill intelligence
-- Streamlit interface with FastAPI / persistence foundations
-- Previously Azure-hosted · demo currently offline
+A candidate-facing Next.js and FastAPI app that links job requirements to exact resume passages, grades evidence strength, and checks draft claims before approval.
 
-[Repository](https://github.com/chintan-02/smart-resume-classifier) · [Case Study](https://chintan-patel-ai.netlify.app/case-studies/resumeiq)
+- Optional Claude drafting uses cited evidence. Edited bullets require rechecking before approval.
+- Matcher v3 reached **0.77 macro-F1 on 34 synthetic held-out cases**.
+- On a separate synthetic holdout, the checker blocked **20/20 overstated drafts** and incorrectly blocked **3/20 honest drafts**.
+
+[Live Demo](https://resumeiq-chintan.vercel.app/demo) · [Repository](https://github.com/chintan-02/resumeiq) · [Case Study](https://chintanpatel.dev/case-studies/resumeiq/)
 
 ---
 
 ## Current Engineering Stack
 
-### AI / ML / Retrieval
-
-`scikit-learn` · `LightGBM` · `XGBoost` · `Pandas` · `NumPy` · `SentenceTransformers` · `ChromaDB` · `pgvector` · `TF-IDF` · `SHAP`
-
-### Backend / Data
-
-`Python` · `FastAPI` · `Pydantic` · `SQLAlchemy` · `Alembic` · `PostgreSQL` · `Redis` · `Dramatiq`
-
-### Product
-
-`React` · `Next.js` · `TypeScript` · `JavaScript` · `Streamlit`
-
-### Cloud / Delivery / Reliability
-
-`Docker` · `Docker Compose` · `GitHub Actions` · `Azure Container Apps` · `Azure App Service` · `Bicep` · `Google Cloud Run` · `Secret Manager` · `Application Insights`
+| Area | Demonstrated across completed projects |
+|---|---|
+| Applied ML and retrieval | LightGBM, scikit-learn, Pandas, NumPy, feature engineering, threshold evaluation, SentenceTransformers, ChromaDB, pgvector, hybrid search |
+| LLM engineering | Claude API, Gemini, Google ADK, Groq and OpenAI-compatible generation, structured tool calls, evidence gates, deterministic claim checks |
+| Backend and data | Python, FastAPI, Pydantic, PostgreSQL, SQLAlchemy, Alembic, Redis, Dramatiq, transactional outbox |
+| Product engineering | React, Next.js, TypeScript, citations and evidence review, human approval workflows |
+| Delivery and reliability | Docker Compose, GitHub Actions, OIDC, Bicep, Azure Container Apps staging, Google Cloud Run, Netlify, Vercel, structured logs and health checks |
+| Testing and evaluation | pytest, Vitest, smoke tests, offline model evaluation, synthetic holdouts, scripted agent conversations |
 
 ---
 
-## Final Two Portfolio Builds — Planned
+## Roadmap
 
-I am intentionally limiting the portfolio to **two additional major projects**. These are roadmap items, not completed experience.
+### 1. RegImpact Companion — in progress
 
-### 1. AssetPulse AI — next
+A read-only assistant for RegImpact AI. The first end-to-end workflow will explain what changed between two editions of AER Directive 060 and show the affected obligations, linked controls, and source citations.
 
-**Industrial Asset Intelligence & MLOps Platform**
+The local service and token-validation foundation is underway. Real Entra integration, read-only tool delivery through MCP, LangChain integrations, LangGraph orchestration, LangSmith tracing and evaluation, and AKS deployment are planned milestones.
 
-Goal: close the remaining ML-engineering platform gap with a project centered on multivariate industrial telemetry, time-series modeling, predictive maintenance, remaining useful life, model lifecycle, and production ML operations.
+### 2. AssetPulse AI — planned
 
-Planned learning / implementation areas:
+An industrial asset intelligence and MLOps platform to help maintenance teams prioritize equipment inspections. The first workflow will replay historical sensor readings, flag risk, show the signals behind the alert, and record the reviewer’s decision.
 
-`PyTorch` · `TensorFlow / Keras` · `Databricks` · `PySpark` · `Delta Lake` · `MLflow` · time-series ML · anomaly detection · drift monitoring · batch + real-time inference · controlled retraining
-
-> **Status:** Planned. None of these planned capabilities are claimed as current implementation until verified in the repository.
-
-### 2. LedgerGuard AI — after AssetPulse
-
-**Real-Time Transaction Risk & Financial Operations Platform**
-
-Goal: add a fintech-specific system that demonstrates financial transaction engineering, ML risk scoring, distributed messaging, operational reliability, and auditability.
-
-Planned focus:
-
-FastAPI transaction APIs · PostgreSQL ledger integrity · idempotency · reconciliation · RabbitMQ · transactional outbox · retries / DLQ · LightGBM / XGBoost risk scoring · SHAP · analyst review · OpenTelemetry · load testing · Azure · AKS/Kubernetes after base-system verification
-
-> **Status:** Planned. The project will not be presented as implemented until the corresponding evidence exists.
+The broader plan covers multivariate time-series modeling, anomaly detection, remaining useful life, PyTorch with a possible TensorFlow/Keras comparison, Databricks, PySpark, Delta Lake, MLflow, batch and real-time inference, drift monitoring, and controlled retraining.
 
 ---
 
@@ -234,7 +213,7 @@ FastAPI transaction APIs · PostgreSQL ledger integrity · idempotency · reconc
 
 I am open to opportunities across Canada in **Applied AI Engineering, Machine Learning Engineering, Full-Stack AI Engineering, AI Software Development, and backend/platform-oriented AI roles**.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-chintan--patel--ai-0D9488?style=flat-square&logo=google-chrome&logoColor=white)](https://chintan-patel-ai.netlify.app/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-chintanpatel.dev-0D9488?style=flat-square&logo=google-chrome&logoColor=white)](https://chintanpatel.dev/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Chintan_Patel-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/chintan-patel-ai/)
 [![GitHub](https://img.shields.io/badge/GitHub-chintan--02-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/chintan-02)
 [![Email](https://img.shields.io/badge/Email-patel.chintan380%40gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:patel.chintan380@gmail.com)
