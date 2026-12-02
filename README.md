@@ -73,9 +73,11 @@ An evidence-linked regulatory intelligence platform that versions source documen
 
 ### RegImpact Companion — Regulatory Change Investigation Agent
 
-I’m building Companion around one analyst question: **“What changed between two editions of AER Directive 060, and which linked controls should I review?”** RegImpact AI holds the regulatory records and analyst decisions. Companion is the read-only investigation layer I’m developing on top of it.
+**“What changed between two editions of AER Directive 060, and which linked controls should I review?”** I’m building Companion to help regulatory analysts answer that question using change records, source clauses, and control links from RegImpact AI. Companion is read-only. Analysts record their decisions in RegImpact AI.
 
-The service foundation and threat model are in place. My current focus is testing how the service validates the analyst’s identity before it requests evidence. The investigation workflow I’m designing uses LangGraph to choose the next lookup and a small set of read-only MCP tools to retrieve evidence within the analyst’s permissions. If two sources conflict or a control link is missing, the intended answer cites what it can support and tells the analyst exactly what remains unresolved.
+**What I’m working on now.** The service foundation and threat model are in place. I’m testing how Companion validates the analyst’s identity. That work lays the foundation for retrieving only the evidence each analyst has permission to see.
+
+**Where the 11-milestone plan leads.** I’ll build a fixed investigation workflow first, then use LangGraph to let the agent choose its next lookup from a small set of read-only MCP tools. When a control link is missing or sources disagree, the agent should cite the available clauses and explain what the analyst still needs to check. Later milestones cover privacy-aware tracing, tests for citation accuracy and tool failures, and deployment to an isolated Azure staging environment.
 
 ---
 
