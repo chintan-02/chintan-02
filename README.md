@@ -20,6 +20,20 @@ I build **AI applications with Python, FastAPI, and React** for regulatory revie
 
 ---
 
+## Five End-to-End AI Projects
+
+| Project | What it demonstrates | Evidence |
+|---|---|---|
+| **[RegImpact AI](https://github.com/chintan-02/regimpact-ai)** | Proposes control mappings for analyst review. Verified v0.5.0 on Azure staging. | [Release audit](https://github.com/chintan-02/regimpact-ai/blob/main/docs/release-audit-v0.5.md) |
+| **[TriageAI / SympDirect](https://github.com/chintan-02/triageai-esi-care-routing)** | Evaluated intake predictions with clinician review. **70.37% macro F1** offline. | [Test metrics](https://github.com/chintan-02/triageai-esi-care-routing/blob/main/model_registry/esi_345_lightgbm_v2/reports/lightgbm_v2_test_metrics.json) |
+| **[PolicyGPT Enterprise](https://github.com/chintan-02/policygpt-enterprise)** | Answers with page citations. Passed **23/24** local holdout cases, including **4/4** refusals. | [Evaluation results](https://github.com/chintan-02/policygpt-enterprise#evaluation-framework) |
+| **[Product Finder AI Agent](https://github.com/chintan-02/product-finder-adk-agent)** | Carries shopper constraints across turns. Passed **5/5** scripted hosted walkthroughs. | [Live demo](https://product-finder-adk-chintan.netlify.app/) |
+| **[ResumeIQ](https://github.com/chintan-02/resumeiq)** | Blocked **20/20** overstated drafts and flagged **3/20** accurate drafts on a synthetic holdout. | [Claim checks](https://github.com/chintan-02/resumeiq#readme) |
+
+**Currently building** · [RegImpact Companion](#regimpact-companion) investigates regulatory changes using evidence the analyst has permission to see.
+
+---
+
 ## Profile
 
 Computer Science and Engineering graduate with more than three years of software-development and client-delivery experience, plus a completed **Post-Diploma Certificate in Integrated Artificial Intelligence from SAIT**.
@@ -31,25 +45,17 @@ In RegImpact AI, an analyst can trace a control mapping back to its source. In T
 
 ---
 
-## Five End-to-End AI Projects
-
-| Project | What it demonstrates | Delivery state |
-|---|---|---|
-| **[RegImpact AI](https://github.com/chintan-02/regimpact-ai)** | Compares regulatory editions, proposes control mappings for changed obligations, and records who reviewed each mapping and why. Verified v0.5.0 on Azure staging. | Verified local reviewer workflow · historical v0.5.0 Azure staging |
-| **[TriageAI / SympDirect](https://github.com/chintan-02/triageai-esi-care-routing)** | Educational intake-routing demo with clinician review. The LightGBM model achieved **70.37% macro F1** in offline testing. | Live educational demo · Cloud Run + PostgreSQL |
-| **[PolicyGPT Enterprise](https://github.com/chintan-02/policygpt-enterprise)** | Answers policy questions with page citations. Passed **23 of 24** local holdout cases, including **all four** that called for a refusal. | **v0.3.0 verified local release** |
-| **[Product Finder AI Agent](https://github.com/chintan-02/product-finder-adk-agent)** | Gemini interprets shopper requests and Python enforces price and availability filters across follow-ups. A scripted hosted walkthrough passed **five of five runs**. | Public demo · Cloud Run + Netlify |
-| **[ResumeIQ](https://github.com/chintan-02/resumeiq)** | Checks draft résumé claims against the candidate’s evidence. On a synthetic holdout, it blocked **20 of 20 overstated drafts** and incorrectly blocked **3 of 20 accurate drafts**. | Public demo · Vercel + Cloud Run |
-
----
-
 ## Featured Systems
 
 ### RegImpact AI
 
 #### Regulatory Change Impact & Controls Assurance Platform · v0.5.0
 
-When a regulation changes, an analyst needs to know which requirement changed and which internal controls deserve review. RegImpact AI compares editions, retrieves candidate controls, and records the reviewer’s decision and rationale alongside the source evidence.
+When a regulation changes, analysts need to see which internal controls may need review. Hybrid search proposes matches. An authorized reviewer checks the source clause and records a rationale because similar wording alone cannot establish that a control covers the requirement.
+
+[![Source clause beside a proposed incident-notification control and the analyst’s deferred decision](assets/regimpact-review.webp)](https://chintanpatel.dev/images/regimpact-walkthrough/viewer-review.png)
+
+*Reviewer workflow, shown in read-only view. The analyst deferred the mapping pending confirmation that the control owner could meet the shorter reporting window.*
 
 - FastAPI + Next.js application architecture
 - PostgreSQL system of record with **pgvector + full-text hybrid retrieval**
@@ -63,6 +69,7 @@ When a regulation changes, an analyst needs to know which requirement changed an
 
 `Python` `FastAPI` `Next.js` `PostgreSQL` `pgvector` `Redis` `Dramatiq` `Docker` `Bicep` `Azure`
 
+[![Release audit](https://img.shields.io/badge/Release_audit-0D9488?style=flat-square)](https://github.com/chintan-02/regimpact-ai/blob/main/docs/release-audit-v0.5.md)
 [![Repository](https://img.shields.io/badge/Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/chintan-02/regimpact-ai)
 [![Case Study](https://img.shields.io/badge/Case_Study-0D9488?style=flat-square&logo=readme&logoColor=white)](https://chintanpatel.dev/case-studies/regimpact-ai)
 [![Release](https://img.shields.io/badge/Release-v0.5.0-0078D4?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/chintan-02/regimpact-ai/releases/tag/v0.5.0)
@@ -71,13 +78,15 @@ When a regulation changes, an analyst needs to know which requirement changed an
 
 ---
 
+<a name="regimpact-companion"></a>
+
 ### RegImpact Companion — Regulatory Change Investigation Agent
 
 **“What changed between two editions of AER Directive 060, and which linked controls should I review?”** I’m building Companion to help regulatory analysts answer that question using change records, source clauses, and control links from RegImpact AI. Companion is read-only. Analysts record their decisions in RegImpact AI.
 
-**What I’m working on now.** The service foundation and threat model are in place. I’m testing how Companion validates the analyst’s identity. That work lays the foundation for retrieving only the evidence each analyst has permission to see.
+**Current work.** The service foundation and threat model are in place. I’m testing how Companion validates the analyst’s identity. That work lays the foundation for retrieving only the evidence each analyst has permission to see.
 
-**Where the 11-milestone plan leads.** I’ll build a fixed investigation workflow first, then use LangGraph to let the agent choose its next lookup from a small set of read-only MCP tools. When a control link is missing or sources disagree, the agent should cite the available clauses and explain what the analyst still needs to check. Later milestones cover privacy-aware tracing, tests for citation accuracy and tool failures, and deployment to an isolated Azure staging environment.
+**11-milestone plan.** I’ll build a fixed investigation workflow first, then use LangGraph to let the agent choose its next lookup from a small set of read-only MCP tools. When a control link is missing or sources disagree, the agent should cite the available clauses and explain what the analyst still needs to check. Later milestones cover privacy-aware tracing, tests for citation accuracy and tool failures, and deployment to an isolated Azure staging environment.
 
 ---
 
@@ -85,7 +94,7 @@ When a regulation changes, an analyst needs to know which requirement changed an
 
 #### Review-First Clinical Intake & ESI Care-Routing Decision Support
 
-A safety-aware clinical decision-support workflow connecting clinician notes and structured intake to ESI 3/4/5 prediction, explicit safety escalation, clinician review, audit evidence, and PDF reporting.
+TriageAI helps clinicians review educational intake predictions. I measured ESI 3→5 errors separately because an overall score hides cases where the model assigns a much lower urgency. In offline testing, that happened in 215 of 31,591 cases labeled ESI 3.
 
 - **273-feature** LightGBM V2 model contract
 - Clinical NLP with editable fields, evidence snippets, safety cues, and missing-data warnings
@@ -102,6 +111,7 @@ A safety-aware clinical decision-support workflow connecting clinician notes and
 
 `Python` `LightGBM` `FastAPI` `React` `TypeScript` `PostgreSQL` `Cloud Run` `GCS` `Docker`
 
+[![Test metrics](https://img.shields.io/badge/Test_metrics-0D9488?style=flat-square)](https://github.com/chintan-02/triageai-esi-care-routing/blob/main/model_registry/esi_345_lightgbm_v2/reports/lightgbm_v2_test_metrics.json)
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Open-0D9488?style=flat-square)](https://triageai-chintan-staging.netlify.app/)
 [![Repository](https://img.shields.io/badge/Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/chintan-02/triageai-esi-care-routing)
 [![Case Study](https://img.shields.io/badge/Case_Study-0D9488?style=flat-square&logo=readme&logoColor=white)](https://chintanpatel.dev/case-studies/triageai)
@@ -114,7 +124,7 @@ A safety-aware clinical decision-support workflow connecting clinician notes and
 
 #### Evidence-Gated Policy RAG System · v0.3.0
 
-Employees can ask a question about a policy and check the answer against the cited handbook page. When the retrieved passages give too little support, PolicyGPT declines to answer.
+Employees can ask a policy question and inspect the cited handbook page. To test when the system should decline, I included questions the fictional handbook could not answer in the local holdout. It declined all four.
 
 - SHA-256 duplicate prevention and PostgreSQL document lifecycle
 - SentenceTransformers + persistent ChromaDB retrieval
@@ -125,24 +135,12 @@ Employees can ask a question about a policy and check the answer against the cit
 
 `Python` `FastAPI` `Next.js` `PostgreSQL` `SentenceTransformers` `ChromaDB` `Docker Compose`
 
+[![Evaluation results](https://img.shields.io/badge/Evaluation_results-0D9488?style=flat-square)](https://github.com/chintan-02/policygpt-enterprise#evaluation-framework)
 [![Repository](https://img.shields.io/badge/Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/chintan-02/policygpt-enterprise)
 [![Case Study](https://img.shields.io/badge/Case_Study-0D9488?style=flat-square&logo=readme&logoColor=white)](https://chintanpatel.dev/case-studies/policygpt-enterprise)
 [![Release](https://img.shields.io/badge/Release-v0.3.0-6D28D9?style=flat-square&logo=github&logoColor=white)](https://github.com/chintan-02/policygpt-enterprise/releases/tag/v0.3.0)
 
 > **Scope:** Verified local Docker Compose release. The final holdout used a fictional handbook with generation enabled. Results apply to those 24 cases.
-
----
-
-## Client Delivery · Dreamview Technology
-
-Alongside independent AI projects, I deliver client websites and business applications through **[Dreamview Technology](https://github.com/dreamviewtechnology)**.
-
-- **[Hina’s Collection](https://hinascollection.netlify.app/):** handmade-brand ecommerce storefront and owner operations studio; direct UPI with owner receipt verification.
-- **[Meet Sound & Events / DJ Meet](https://meet-sound-events.netlify.app/):** photography-led services website and reviewable event enquiry journey.
-
-These are client delivery examples, separate from the independent AI portfolio projects. Client source remains private.
-
-[Business website](https://dreamviewtechnology.com/) · [Dreamview work](https://dreamviewtechnology.com/work/)
 
 ---
 
@@ -157,7 +155,9 @@ Grounded product-search agent using **Google ADK + Gemini** for intent interpret
 - Gemini API key stored in **Google Secret Manager**
 - Validated filters carry across turns. The paced hosted walkthrough passed **5/5 conversations and 25/25 turns**.
 
-[Live Demo](https://product-finder-adk-chintan.netlify.app/) · [Repository](https://github.com/chintan-02/product-finder-adk-agent) · [Case Study](https://chintanpatel.dev/case-studies/product-finder-ai-agent/)
+[![Live demo](https://img.shields.io/badge/Live_demo-0D9488?style=flat-square)](https://product-finder-adk-chintan.netlify.app/)
+[![Repository](https://img.shields.io/badge/Repository-0D9488?style=flat-square)](https://github.com/chintan-02/product-finder-adk-agent)
+[![Case study](https://img.shields.io/badge/Case_study-0D9488?style=flat-square)](https://chintanpatel.dev/case-studies/product-finder-ai-agent/)
 
 ### ResumeIQ v2
 
@@ -167,7 +167,22 @@ A candidate-facing Next.js and FastAPI app that links job requirements to exact 
 - Matcher v3 reached **0.77 macro-F1 on 34 synthetic held-out cases**.
 - On a separate synthetic holdout, the checker blocked **20/20 overstated drafts** and incorrectly blocked **3/20 honest drafts**.
 
-[Live Demo](https://resumeiq-chintan.vercel.app/demo) · [Repository](https://github.com/chintan-02/resumeiq) · [Case Study](https://chintanpatel.dev/case-studies/resumeiq/)
+[![Live demo](https://img.shields.io/badge/Live_demo-0D9488?style=flat-square)](https://resumeiq-chintan.vercel.app/demo)
+[![Repository](https://img.shields.io/badge/Repository-0D9488?style=flat-square)](https://github.com/chintan-02/resumeiq)
+[![Case study](https://img.shields.io/badge/Case_study-0D9488?style=flat-square)](https://chintanpatel.dev/case-studies/resumeiq/)
+
+---
+
+## Client Delivery · Dreamview Technology
+
+Alongside independent AI projects, I deliver client websites and business applications through **[Dreamview Technology](https://github.com/dreamviewtechnology)**.
+
+- **[Hina’s Collection](https://hinascollection.netlify.app/):** handmade-brand ecommerce storefront and owner operations studio; direct UPI with owner receipt verification.
+- **[Meet Sound & Events / DJ Meet](https://meet-sound-events.netlify.app/):** photography-led services website and reviewable event enquiry journey.
+
+These are client delivery examples, separate from the independent AI portfolio projects. Client source remains private.
+
+[Business website](https://dreamviewtechnology.com/) · [Dreamview work](https://dreamviewtechnology.com/work/)
 
 ---
 
