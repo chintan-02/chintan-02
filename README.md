@@ -71,6 +71,14 @@ An evidence-linked regulatory intelligence platform that versions source documen
 
 ---
 
+### RegImpact Companion — Regulatory Change Investigation Agent
+
+I’m building Companion around one analyst question: **“What changed between two editions of AER Directive 060, and which linked controls should I review?”** RegImpact AI holds the regulatory records and analyst decisions. Companion is the read-only investigation layer I’m developing on top of it.
+
+The service foundation and threat model are in place. My current focus is testing how the service validates the analyst’s identity before it requests evidence. The investigation workflow I’m designing uses LangGraph to choose the next lookup and a small set of read-only MCP tools to retrieve evidence within the analyst’s permissions. If two sources conflict or a control link is missing, the intended answer cites what it can support and tells the analyst exactly what remains unresolved.
+
+---
+
 ### 🩺 TriageAI / SympDirect
 
 #### Review-First Clinical Intake & ESI Care-Routing Decision Support
@@ -176,13 +184,7 @@ A candidate-facing Next.js and FastAPI app that links job requirements to exact 
 
 ## Roadmap
 
-### 1. RegImpact Companion — in progress
-
-A read-only assistant for RegImpact AI. The first end-to-end workflow will explain what changed between two editions of AER Directive 060 and show the affected obligations, linked controls, and source citations.
-
-The local service and token-validation foundation is underway. Real Entra integration, read-only tool delivery through MCP, LangChain integrations, LangGraph orchestration, LangSmith tracing and evaluation, and AKS deployment are planned milestones.
-
-### 2. AssetPulse AI — planned
+### AssetPulse AI — planned
 
 An industrial asset intelligence and MLOps platform to help maintenance teams prioritize equipment inspections. The first workflow will replay historical sensor readings, flag risk, show the signals behind the alert, and record the reviewer’s decision.
 
